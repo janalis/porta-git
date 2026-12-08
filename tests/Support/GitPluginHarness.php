@@ -93,6 +93,7 @@ final readonly class GitPluginHarness
             TestWorkspaceEditor::create(),
             TestParticipants::create(),
             TestProjectSwitcher::create(),
+            null,
         ));
         $api = $manager->api('git', $project->dir, $settings);
         $manager->commit($api);
