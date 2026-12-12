@@ -900,10 +900,9 @@ final class GitFlowsE2eTest extends TestCase
                 200 => function (Tui $tui, VirtualTerminal $terminal, Ide $ide): void {
                     $this->frame($tui);
                     // Click the [History] tab cell.
-                    // Both reports at the cell drawn: the press re-seats the sidebar, and its rect waits for the next frame.
-                    $release = self::widgetSgr($ide, id: 'git-tabs', button: 0, row: 0, col: 13, release: true);
-                    $tui->handleInput(self::widgetSgr($ide, id: 'git-tabs', button: 0, row: 0, col: 13));
-                    $tui->handleInput($release);
+                    // Press and release in one read, as a quick tap sends them, split as the terminal splits it: the
+                    // press re-seats the sidebar, whose rects wait for the next frame — the release, ending no drag, loses nothing.
+                    $terminal->simulateInput(self::widgetSgr($ide, id: 'git-tabs', button: 0, row: 0, col: 13).self::widgetSgr($ide, id: 'git-tabs', button: 0, row: 0, col: 13, release: true));
                 },
                 300 => function (Tui $tui, VirtualTerminal $terminal, Ide $ide): void {
                     // TWO subprocesses, not one: `git log` fills the history
@@ -937,10 +936,9 @@ final class GitFlowsE2eTest extends TestCase
                     // Click the [Changes] tab to switch back, and await the
                     // paint the post-run assertion reads — the loop stops 80 ms
                     // after this step, which was the only thing making it true.
-                    // Both reports at the cell drawn: the press re-seats the sidebar, and its rect waits for the next frame.
-                    $release = self::widgetSgr($ide, id: 'git-tabs', button: 0, row: 0, col: 3, release: true);
-                    $tui->handleInput(self::widgetSgr($ide, id: 'git-tabs', button: 0, row: 0, col: 3));
-                    $tui->handleInput($release);
+                    // Press and release in one read, as a quick tap sends them, split as the terminal splits it: the
+                    // press re-seats the sidebar, whose rects wait for the next frame — the release, ending no drag, loses nothing.
+                    $terminal->simulateInput(self::widgetSgr($ide, id: 'git-tabs', button: 0, row: 0, col: 3).self::widgetSgr($ide, id: 'git-tabs', button: 0, row: 0, col: 3, release: true));
                     $this->awaitPainted($tui, $terminal, needle: 'Working tree clean');
                 },
             ],
